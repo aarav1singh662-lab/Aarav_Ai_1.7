@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Aarav AI</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-orb"></span><span>Aarav AI</span></div>
+      <button class="new-chat" id="newChatBtn">＋ New chat</button>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-section="chat">✦ AI Chat</button>
+        <button class="nav-item" data-section="teacher">▤ Teacher</button>
+        <button class="nav-item" data-section="voice">♫ Voice Studio</button>
+        <button class="nav-item" data-section="puzzles">◇ Puzzles & Fun</button>
+        <button class="nav-item" data-section="media">▣ Media Manager</button>
+        <button class="nav-item" data-section="music">♫ Music Player</button>
+        <button class="nav-item" data-section="owner">⚙ Owner Panel</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> Aarav AI workspace
+        <button id="logoutBtn" class="text-button">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><strong id="pageTitle">AI Chat</strong><small> Your ideas, one conversation away.</small></div>
+        <button class="profile-chip" id="profileBtn">● Online</button>
+      </header>
+
+      <section class="page active" id="section-chat">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb"></div>
+          <p class="eyebrow">YOUR PERSONAL AI ASSISTANT</p>
+          <h1>Hey there. What are we<br><span>creating today?</span></h1>
+          <p class="muted">Ask questions, learn something new, or brainstorm your next big idea.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain photosynthesis in simple words.">🌱 Explain a topic</button>
+            <button class="suggestion" data-prompt="Give me a fun brain teaser.">🧩 Give me a brain teaser</button>
+            <button class="suggestion" data-prompt="Help me plan a creative project.">💡 Plan a project</button>
+          </div>
+        </div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Message Aarav AI..." aria-label="Message Aarav AI"></textarea>
+          <div class="composer-bottom">
+            <span class="muted tiny">Aarav AI can make mistakes. Check important information.</span>
+            <button class="send-button" type="submit" aria-label="Send message">↑</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="page" id="section-teacher">
+        <div class="section-heading"><p class="eyebrow">LEARN SOMETHING NEW</p><h1>Teacher <span>Corner</span></h1><p class="muted">Choose a subject to start learning. More lessons and quizzes can be added here.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">📘</div><h3>Science</h3><p>Explore concepts, examples and quick revision.</p><button class="outline-button lesson-btn" data-topic="Science">Start learning</button></article>
+          <article class="feature-card"><div class="feature-icon">🌍</div><h3>Social Studies</h3><p>Learn history, geography and civics.</p><button class="outline-button lesson-btn" data-topic="Social Studies">Start learning</button></article>
+          <article class="feature-card"><div class="feature-icon">➗</div><h3>Mathematics</h3><p>Practise problems step by step.</p><button class="outline-button lesson-btn" data-topic="Mathematics">Start learning</button></article>
+          <article class="feature-card"><div class="feature-icon">✍️</div><h3>English</h3><p>Build vocabulary, grammar and writing skills.</p><button class="outline-button lesson-btn" data-topic="English">Start learning</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="section-voice">
+        <div class="section-heading"><p class="eyebrow">MAKE WORDS SPEAK</p><h1>Voice <span>Studio</span></h1><p class="muted">Try the voices available in your browser or device.</p></div>
+        <div class="feature-card voice-card">
+          <label for="voiceText">Text to speak</label>
+          <textarea id="voiceText" rows="4" placeholder="Type something for Aarav AI to say...">Hello! Welcome to Aarav AI Voice Studio.</textarea>
+          <div class="settings-grid">
+            <div><label for="voiceSelect">Available voice</label><select id="voiceSelect"><option value="">Default device voice</option></select></div>
+            <div><label for="voiceSpeed">Speed <output id="speedValue">1</output></label><input id="voiceSpeed" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+            <div><label for="voicePitch">Pitch <output id="pitchValue">1</output></label><input id="voicePitch" type="range" min="0" max="2" step="0.1" value="1"></div>
+            <div><label for="voiceVolume">Volume <output id="volumeValue">1</output></label><input id="voiceVolume" type="range" min="0" max="1" step="0.1" value="1"></div>
+          </div>
+          <div class="button-row"><button class="primary-button" id="speakBtn">▶ Preview voice</button><button class="outline-button" id="stopSpeakBtn">■ Stop</button></div>
+          <p class="muted tiny">Voice choices depend on the voices installed on your device and supported by your browser.</p>
+        </div>
+      </section>
+
+      <section class="page" id="section-puzzles">
+        <div class="section-heading"><p class="eyebrow">TAKE A QUICK BREAK</p><h1>Puzzles <span>& Fun</span></h1><p class="muted">A little challenge for your brain.</p></div>
+        <div class="feature-card puzzle-card"><div class="feature-icon">🧠</div><h2 id="riddleQuestion">What has keys but can't open locks?</h2><button class="outline-button" id="revealRiddle">Reveal answer</button><p id="riddleAnswer" class="answer hidden">A piano!</p><button class="primary-button" id="nextRiddle">Next riddle</button></div>
+        <div class="feature-card"><h3>Need a joke?</h3><p id="jokeText">Why did the computer go to the doctor? It had a virus!</p><button class="outline-button" id="newJoke">Another joke</button></div>
+      </section>
+
+      <section class="page" id="section-media">
+        <div class="section-heading"><p class="eyebrow">YOUR FILE SPACE</p><h1>Media <span>Manager</span></h1><p class="muted">Choose images or videos from your device for a local preview. Files are not uploaded or saved to the server yet.</p></div>
+        <div class="feature-card">
+          <label for="mediaFiles">Choose images or videos</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple>
+          <div id="mediaPreview" class="media-grid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="section-music">
+        <div class="section-heading"><p class="eyebrow">YOUR SOUND SPACE</p><h1>Music <span>Player</span></h1><p class="muted">Play audio files from your device. This page does not download music.</p></div>
+        <div class="feature-card">
+          <label for="audioFiles">Choose audio files</label><input id="audioFiles" type="file" accept="audio/*" multiple>
+          <div id="trackList" class="track-list"></div>
+          <audio id="audioPlayer" controls class="audio-player"></audio>
+        </div>
+      </section>
+
+      <section class="page" id="section-owner">
+        <div class="section-heading"><p class="eyebrow">PRIVATE CONTROLS</p><h1>Owner <span>Panel</span></h1><p class="muted">Owner password is required to unlock this area.</p></div>
+        <div class="feature-card owner-card" id="ownerLoginCard">
+          <label for="ownerPassword">Owner password</label><input id="ownerPassword" type="password" placeholder="Enter owner password">
+          <button class="primary-button" id="ownerLoginBtn">Unlock Owner Panel</button><p id="ownerNotice" class="muted tiny" role="status"></p>
+        </div>
+        <div class="feature-card hidden" id="ownerUnlocked">
+          <h2>Welcome, Owner</h2><p class="muted">Owner access is active for this browser session.</p>
+          <button class="outline-button" id="ownerLogoutBtn">Lock panel</button>
+          <p class="muted tiny">Owner tools such as knowledge uploads, media administration and AI settings will be connected in later setup steps.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

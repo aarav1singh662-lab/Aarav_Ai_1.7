@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Aarav AI | Welcome</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 22px; color: #edf6ff; font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #12345a 0, #07111f 48%, #030712 100%);
+    }
+    .panel {
+      width: min(100%, 430px); padding: 28px; border: 1px solid #24476a;
+      border-radius: 22px; background: rgba(9, 24, 43, .94);
+      box-shadow: 0 20px 70px #0008;
+    }
+    .logo { text-align: center; margin-bottom: 22px; }
+    .orb {
+      width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d8f7ff, #39bdf5 30%, #1554bb 65%, #071a43);
+      box-shadow: 0 0 35px #249eff88;
+    }
+    h1 { margin: 0; font-size: 28px; }
+    .muted { color: #9eb5ce; line-height: 1.5; }
+    .tabs { display: flex; gap: 8px; margin: 20px 0; }
+    button, input { font: inherit; }
+    .tabs button, .submit {
+      border: 0; border-radius: 11px; padding: 12px; cursor: pointer;
+      color: #eaf6ff; background: #153451;
+    }
+    .tabs button { flex: 1; }
+    .tabs button.active, .submit { background: linear-gradient(100deg, #087fc5, #315de0); }
+    label { display: block; margin: 14px 0 7px; color: #c7d9eb; font-size: 14px; }
+    input {
+      width: 100%; padding: 13px; color: white; background: #071727;
+      border: 1px solid #294968; border-radius: 10px; outline: none;
+    }
+    input:focus { border-color: #35a9ef; }
+    .submit { width: 100%; margin-top: 18px; font-weight: bold; }
+    .form { display: none; }
+    .form.active { display: block; }
+    #notice { min-height: 22px; margin-top: 14px; color: #ffc4c4; font-size: 14px; }
+    .small { text-align: center; font-size: 12px; margin-top: 20px; color: #7892ad; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <header class="logo">
+      <div class="orb" aria-hidden="true"></div>
+      <h1>Aarav AI</h1>
+      <p class="muted">Your smart space to learn, create and explore.</p>
+    </header>
+
+    <form id="entryForm" action="/enter" method="post">
+      <label for="entryPassword">Website entry password</label>
+      <input id="entryPassword" name="password" type="password" placeholder="Enter website password" required>
+      <button class="submit" type="submit">Enter website</button>
+    </form>
+
+    <div class="tabs">
+      <button id="loginTab" class="active" type="button">Log in</button>
+      <button id="signupTab" type="button">Sign up</button>
+    </div>
+
+    <form id="loginForm" class="form active">
+      <label for="loginUsername">Username</label>
+      <input id="loginUsername" autocomplete="username" required>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+      <button class="submit" type="submit">Log in</button>
+    </form>
+
+    <form id="signupForm" class="form">
+      <label for="signupUsername">Choose a username</label>
+      <input id="signupUsername" autocomplete="username" maxlength="40" required>
+      <label for="signupPassword">Choose a password (at least 6 characters)</label>
+      <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required>
+      <button class="submit" type="submit">Create account</button>
+    </form>
+
+    <div id="notice" role="status" aria-live="polite"></div>
+    <p class="small">Aarav AI · Welcome</p>
+  </main>
+
+  <script>
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const notice = document.getElementById("notice");
+
+    function showTab(which) {
+      const login = which === "login";
+      loginForm.classList.toggle("active", login);
+      signupForm.classList.toggle("active", !login);
+      loginTab.classList.toggle("active", login);
+      signupTab.classList.toggle("active", !login);
+      notice.textContent = "";
+    }
+    loginTab.addEventListener("click", () => showTab("login"));
+    signupTab.addEventListener("click", () => showTab("signup"));
+
+    async function sendAuth(url, username, password) {
+      notice.style.color = "#ffc4c4";
+      notice.textContent = "Please wait...";
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Something went wrong.");
+        notice.style.color = "#8ef0bd";
+        notice.textContent = "Success! Opening Aarav AI...";
+        window.location.href = "/";
+      } catch (error) {
+        notice.textContent = error.message;
+      }
+    }
+
+    loginForm.addEventListener("submit", event => {
+      event.preventDefault();
+      sendAuth("/login",
+        document.getElementById("loginUsername").value.trim(),
+        document.getElementById("loginPassword").value);
+    });
+
+    signupForm.addEventListener("submit", event => {
+      event.preventDefault();
+      sendAuth("/signup",
+        document.getElementById("signupUsername").value.trim(),
+        document.getElementById("signupPassword").value);
+    });
+  </script>
+</body>
+</html>
